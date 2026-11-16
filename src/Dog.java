@@ -8,10 +8,10 @@ public class Dog {
             throw new IllegalArgumentException("НЕПРАВИЛЬНОЕ ИМЯ");
         }
 
-        if (age < 0){
+        if (age <= 0){
             throw new IllegalArgumentException("НЕПРВИЛЬНЫЙ ВОЗРАСТ");
         }
-        if (age >= 30){
+        if (age > 30){
             throw new IllegalArgumentException("НЕПРВИЛЬНЫЙ ВОЗРАСТ");
         }
         this.age = age;

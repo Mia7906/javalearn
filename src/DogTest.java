@@ -12,8 +12,8 @@ public class DogTest {
 
     @Test
     public void ageTest(){
-        Dog dog = new Dog("Джек", 4);
-        assertEquals(4, dog.getAge());
+        Dog dog = new Dog("Джек", 30);
+        assertEquals(30, dog.getAge());
     }
 
 
@@ -35,6 +35,16 @@ public class DogTest {
     }
 
 
+    @Test
+    public void ageError() {
+        assertThrows(IllegalArgumentException.class, () -> new Dog("Джек", -1));
+    }
+
+
+    @Test
+    public void ageError2() {
+        assertThrows(IllegalArgumentException.class, () -> new Dog("Джек", 31));
+    }
 
 
 
