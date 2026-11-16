@@ -8,23 +8,19 @@ public class Dog {
             throw new IllegalArgumentException("НЕПРАВИЛЬНОЕ ИМЯ");
         }
 
-        if (age <= 0){
-            throw new IllegalArgumentException("НЕПРВИЛЬНЫЙ ВОЗРАСТ");
-        }
-        if (age > 30){
-            throw new IllegalArgumentException("НЕПРВИЛЬНЫЙ ВОЗРАСТ");
-        }
+        this.assertAge(age);
         this.age = age;
     }
 
     public void updateAge(int age) {
-        if (age < 0){
-            throw new IllegalArgumentException("НЕПРВИЛЬНЫЙ ВОЗРАСТ");
-        }
-        if (age >= 30){
-            throw new IllegalArgumentException("НЕПРВИЛЬНЫЙ ВОЗРАСТ");
-        }
+       this.assertAge(age);
         this.age = age;
+    }
+    private void assertAge(int age){
+        if (age < 0 || age > 25){
+            throw new IllegalArgumentException("НЕПРВИЛЬНЫЙ ВОЗРАСТ");
+        }
+
     }
 
     public int getAge() {
