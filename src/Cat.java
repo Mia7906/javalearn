@@ -1,4 +1,4 @@
-public class Cat {
+public class Cat implements Animal{
     private String name;
     private int age;
     private String color;
@@ -21,6 +21,11 @@ public class Cat {
 
     public int getAge() {
         return age;
+    }
+
+    @Override
+    public String getName() {
+        return this.name ;
     }
 
     public void updateAge(int age) {
