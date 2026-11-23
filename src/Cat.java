@@ -28,6 +28,11 @@ public class Cat implements Animal{
         return this.name ;
     }
 
+    @Override
+    public String getType() {
+        return "Кот";
+    }
+
     public void updateAge(int age) {
         if (age >= 30) {
             throw new IllegalArgumentException("НЕПРВИЛЬНЫЙ ВОЗРАСТ");

@@ -9,4 +9,9 @@ public class Hamster implements Animal {
     public String getName() {
         return "Васька";
     }
+
+    @Override
+    public String getType() {
+        return "Хомяк";
+    }
 }

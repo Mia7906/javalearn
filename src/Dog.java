@@ -29,6 +29,11 @@ public class Dog  implements Animal{
         return this.name;
     }
 
+    @Override
+    public String getType() {
+        return "Собака";
+    }
+
     public void updateName(String name) {
         this.name = name;
     }
