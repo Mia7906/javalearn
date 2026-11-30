@@ -5,8 +5,8 @@ public class Dollar {
         this.amount = amount;
     }
 
-void times(int multipier){
-        amount *= multipier;
+Dollar times(int multipier){
+        return new Dollar(amount * multipier);
 }
 
 int amount;
