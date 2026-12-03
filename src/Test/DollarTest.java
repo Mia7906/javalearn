@@ -17,7 +17,11 @@ public class DollarTest {
     public void testEquality() {
         assertTrue(new Dollar(5).equals(new Dollar(5)));
         assertFalse(new Dollar(5).equals(new Dollar(6)));
-    }
+        assertTrue(new Franc(5).equals(new Franc(5)));
+        assertFalse(new Franc(5).equals(new Franc(6)));
+        assertTrue(new Franc(5).equals(new Franc(5)));}
+//этот тест должен упасть, но не падает гл7
+//    тесты нужно писать в отдельных файлах?
 
 
     @Test
@@ -27,13 +31,16 @@ public class DollarTest {
         assertEquals(new Franc(15), five.times(3));
     }
 
-    @Test
-    public void testEquallity() {
-        assertTrue(new Dollar(5).equals(new Dollar(5)));
-        assertFalse(new Dollar(5).equals(new Dollar(6)));
-        assertTrue(new Franc(5).equals(new Franc(5)));
-        assertFalse(new Franc(5).equals(new Franc(6)));
-    }
+
+
+
+
+
+
+
+
+
+
 
 
 }
