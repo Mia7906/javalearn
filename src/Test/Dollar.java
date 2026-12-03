@@ -1,36 +1,41 @@
 package Test;
 
-public class Dollar {
+class Dollar extends Money {
     Dollar(int amount) {
-        this.amount = amount;
+        super(amount);
     }
 
     Dollar times(int multipier) {
         return new Dollar(amount * multipier);
     }
+}
 
-    private int amount;
 
+class Franc extends Money {
+    Franc(int amount) {
+        super(amount);
+    }
+
+    Franc times(int multiplier) {
+        return new Franc(amount * multiplier);
+    }
 
     public boolean equals(Object object) {
-        Dollar dollar = (Dollar) object;
-        return amount == dollar.amount;
+        Money money = (Money) object;
+        return amount == money.amount;
     }
 }
 
 
-class Franc {
-    private int amount;
-    Franc(int amount){
+class Money {
+    protected int amount;
+
+    Money(int amount) {
         this.amount = amount;
     }
 
-Franc times(int multiplier){
-        return new Franc(amount * multiplier);
-}
-
-public boolean equals(Object object){
-        Franc franc =(Franc) object;
-        return amount == franc.amount;
-}
+    public boolean equals(Object object) {
+        Money money = (Money) object;
+        return amount == money.amount;
+    }
 }
