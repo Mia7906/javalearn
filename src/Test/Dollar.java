@@ -5,8 +5,8 @@ class Dollar extends Money {
         super(amount);
     }
 
-    Dollar times(int multipier) {
-        return new Dollar(amount * multipier);
+    Money times(int multiplier) {
+        return new Dollar(amount * multiplier);
     }
 }
 
@@ -16,22 +16,21 @@ class Franc extends Money {
         super(amount);
     }
 
-    Franc times(int multiplier) {
+    Money times(int multiplier) {
         return new Franc(amount * multiplier);
-    }
-
-    public boolean equals(Object object) {
-        Money money = (Money) object;
-        return amount == money.amount;
     }
 }
 
 
-class Money {
+abstract class Money {
     protected int amount;
 
     Money(int amount) {
         this.amount = amount;
+    }
+
+    static Dollar dollar(int amount) {
+        return new Dollar(amount);
     }
 
     public boolean equals(Object object) {
@@ -39,4 +38,6 @@ class Money {
         return amount == money.amount
                 && getClass().equals(money.getClass());
     }
+
+
 }
