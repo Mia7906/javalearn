@@ -28,9 +28,13 @@ abstract class Money {
     Money(int amount) {
         this.amount = amount;
     }
+    abstract Money times(int multiplier);
 
     static Dollar dollar(int amount) {
         return new Dollar(amount);
+    }
+    static Money franc(int amount){
+        return new Franc(amount);
     }
 
     public boolean equals(Object object) {
