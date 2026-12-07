@@ -5,11 +5,6 @@ class Dollar extends Money {
     Dollar(int amount, String currency) {
         super(amount, currency);
     }
-
-
-    Money times(int multiplier) {
-        return Money.dollar(amount * multiplier);
-    }
 }
 
 
@@ -19,13 +14,10 @@ class Franc extends Money {
         super(amount, currency);
     }
 
-    Money times(int multiplier) {
-        return Money.franc(amount * multiplier);
-    }
 }
 
 
-abstract class Money {
+class Money {
     protected int amount;
     protected String currency;
 
@@ -38,21 +30,26 @@ abstract class Money {
         return currency;
     }
 
+    public String toString() {
+        return amount + " " + currency;
+    }
 
-    abstract Money times(int multiplier);
+    Money times(int multiplier) {
+        return new Money(amount * multiplier, currency);
+    }
 
     static Dollar dollar(int amount) {
         return new Dollar(amount, "USD");
     }
 
     static Money franc(int amount) {
-        return new Franc(amount, "CHF");
+        return new Money(amount, "CHF");
     }
 
     public boolean equals(Object object) {
         Money money = (Money) object;
         return amount == money.amount
-                && getClass().equals(money.getClass());
+                && currency().equals(money.currency());
     }
 
 
