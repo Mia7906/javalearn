@@ -22,8 +22,6 @@ public class DollarTest {
 
         assertFalse(Money.franc(5).equals(Money.dollar(5)));
     }
-//этот тест должен упасть, но не падает гл7
-
 
     @Test
     public void testFrancMultiplication() {
